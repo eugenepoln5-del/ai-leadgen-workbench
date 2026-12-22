@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 自媒体宣传部 · Ego Lite × 飞书妙记 × 剪映 MCP</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Left Glass Sidebar -->
+    <aside class="sidebar glass">
+      <div class="brand-box">
+        <div class="brand-logo">宣</div>
+        <div>
+          <div class="brand-title">AI 自媒体宣传部</div>
+          <div class="brand-sub">WorkBuddy · 豆包工作 真实版</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-left"><span>📊</span><span>账号总览 & 复盘</span></span>
+          <span class="nav-badge" id="badgeAccounts">0/4</span>
+        </button>
+        <button class="nav-item" data-view="viral">
+          <span class="nav-left"><span>🔥</span><span>同行爆款采集</span></span>
+          <span class="nav-badge" id="badgeViral">0</span>
+        </button>
+        <button class="nav-item" data-view="competitor">
+          <span class="nav-left"><span>🎯</span><span>账号对标</span></span>
+          <span class="nav-badge" id="badgeCompetitor">0</span>
+        </button>
+        <button class="nav-item" data-view="studio">
+          <span class="nav-left"><span>🎬</span><span>妙记拆解 & 剪映 MCP</span></span>
+          <span class="nav-badge" id="badgeJianying">0</span>
+        </button>
+        <button class="nav-item" data-view="comments">
+          <span class="nav-left"><span>💬</span><span>评论采集 & 自动回复</span></span>
+          <span class="nav-badge" id="badgeComments">0</span>
+        </button>
+        <button class="nav-item" data-view="automation">
+          <span class="nav-left"><span>⚡</span><span>自动化流水线 & 设置</span></span>
+          <span class="nav-badge" id="badgeSchedule">关</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-row">
+          <span class="dot" id="egoDot"></span>
+          <span id="egoStatusText">检测 Ego Lite 中...</span>
+        </div>
+        <div style="color: var(--text-muted); margin-top: 6px; line-height: 1.45;">
+          纯真实数据驱动 · 点击按钮即触发本地 Ego Lite / 剪映 MCP 队列
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar glass">
+        <div class="topbar-title">
+          <h1 id="viewTitle">账号总览 & 每日复盘</h1>
+          <p id="viewSubtitle">通过 Ego Lite 自动采集抖音、小红书、快手、B站真实账号数据并每日复盘</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm" id="btnRefreshState">刷新真实数据</button>
+          <button class="btn btn-ghost btn-sm" id="btnToggleLog">实时日志</button>
+          <button class="btn btn-primary btn-sm" id="btnQuickPipeline">⚡ 一键跑内容流水线</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Overview & Daily Review -->
+      <section class="view-section active" id="view-overview">
+        <div class="glass-card first-run" id="firstRunCard" style="display:none;">
+          <div class="first-run-head">
+            <div>
+              <strong style="font-size:15.5px;">首次使用 · 3 步跑起来</strong>
+              <div class="fr-sub">检测到还没有采集过账号数据。按下面三步，几分钟就能看到你自己的真实数据。</div>
+            </div>
+            <span class="pill" id="firstRunDeps">环境自检中…</span>
+          </div>
+          <div class="first-run-steps">
+            <div class="fr-step">
+              <span class="fr-num">1</span>
+              <div>
+                <strong>在 Ego Lite 里登录平台</strong>
+                <p>四个平台后台各登录一次，保持登录态即可，不必每次扫码。</p>
+                <div class="fr-links" id="frLinks"></div>
+              </div>
+            </div>
+            <div class="fr-step">
+              <span class="fr-num">2</span>
+              <div>
+                <strong>点「采集四平台数据」</strong>
+                <p>约 1 分钟，右侧日志会实时显示每个平台抓到什么；没登录的平台会标「需登录」，不会造假数。</p>
+              </div>
+            </div>
+            <div class="fr-step">
+              <span class="fr-num">3</span>
+              <div>
+                <strong>看六维看板 · 采同行爆款</strong>
+                <p>采完即出雷达图、折线图和多维表；再去「同行爆款采集」填一个行业关键词，就有选题池了。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" id="summaryMetrics">
+          <div class="glass-card">
+            <div class="metric-label"><span>四平台总粉丝</span><span class="pill pill-blue">累计</span></div>
+            <div class="metric-value" id="mTotalFollowers">0</div>
+            <div class="metric-sub" id="mFollowersDelta">暂无历史对比快照</div>
+          </div>
+          <div class="glass-card">
+            <div class="metric-label"><span>周期播放</span><span class="pill">近7日</span></div>
+            <div class="metric-value" id="mTotalViews">0</div>
+            <div class="metric-sub" id="mViewsDelta">点击下方采集真实数据</div>
+          </div>
+          <div class="glass-card">
+            <div class="metric-label"><span>高意向评论线索</span><span class="pill pill-ok">转化</span></div>
+            <div class="metric-value" id="mHighIntent">0</div>
+            <div class="metric-sub" id="mReplyProgress">已通过 EGO 回复 0 条</div>
+          </div>
+          <div class="glass-card">
+            <div class="metric-label"><span>剪映 MCP 剪辑任务</span><span class="pill pill-blue">剪辑</span></div>
+            <div class="metric-value" id="mJianyingCount">0</div>
+            <div class="metric-sub" id="mJianyingSub">待派发 0 · 已完成 0</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <strong style="font-size:15.5px;">四平台创作者后台实时数据（Ego Lite 自动采集）</strong>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:3px;" id="accountsUpdatedAt">尚未采集 · 请确保 Ego Lite 已登录对应平台</div>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-primary" id="btnCollectAccounts">🔄 通过 Ego Lite 采集四平台数据</button>
+            </div>
+          </div>
+          <div class="grid-4" id="platformCards"></div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:4px;">
+            <div>
+              <strong style="font-size:15.5px;">账号六维可视化 · 每平台一张雷达 + 一张折线</strong>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">
+                六维＝粉丝规模 / 获赞总量 / 近7日播放 / 获赞粉丝比 / 播放粉丝比 / 爆款储备　·　四平台同坐标归一化 0–100，形状可直接比对
+              </div>
+            </div>
+            <span class="pill pill-blue" id="chartMetaHint">随采集自动刷新</span>
+          </div>
+          <div id="platformCharts" class="platform-chart-grid"></div>
+          <div class="dim-table-block">
+            <div class="dim-table-head">
+              <strong style="font-size:14.5px;">多维数据表（平台 × 指标 × 口径）</strong>
+              <span class="pill" id="dimTableMeta">—</span>
+            </div>
+            <div id="dimTableWrap"></div>
+            <div class="dim-table-note" id="dimTableNote"></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <strong style="font-size:15.5px;">每日自动复盘报告</strong>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">基于真实账号快照、爆款库、评论转化与剪映产出自动生成（支持定时每日执行）</div>
+            </div>
+            <button class="btn btn-primary" id="btnGenerateReview">📝 立即生成今日真实复盘</button>
+          </div>
+          <div id="reviewContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Viral Video Hunter -->
+      <section class="view-section" id="view-viral">
+        <div class="glass-card">
+          <strong style="font-size:15.5px; display:block; margin-bottom:12px;">关键词同行爆款实时采集（Ego Lite）</strong>
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="field" style="flex:2;">
+              <label>行业 / 爆款关键词</label>
+              <input class="input" id="viralKeyword" placeholder="例如：AI自动获客、实体店同城引流、知识付费起号" />
+            </div>
+            <div class="field" style="max-width:150px;">
+              <label>最低点赞过滤</label>
+              <input class="input" id="viralMinLikes" type="number" min="0" value="0" />
+            </div>
+            <div class="field" style="max-width:140px;">
+              <label>单平台条数</label>
+              <input class="input" id="viralLimit" type="number" min="5" max="30" value="12" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="check-group" id="viralPlatformChecks">
+              <label class="check-pill"><input type="checkbox" value="douyin" checked /> 抖音</label>
+              <label class="check-pill"><input type="checkbox" value="xiaohongshu" checked /> 小红书</label>
+              <label class="check-pill"><input type="checkbox" value="kuaishou" /> 快手</label>
+              <label class="check-pill"><input type="checkbox" value="bilibili" /> B站</label>
+            </div>
+            <button class="btn btn-primary" id="btnCollectViral">🔥 启动 Ego Lite 采集同行爆款</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:15px;">真实爆款库（按采集时间倒序）</strong>
+            <span class="pill" id="viralCountLabel">0 条</span>
+          </div>
+          <div id="viralList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Competitor Benchmarking -->
+      <section class="view-section" id="view-competitor">
+        <div class="glass-card">
+          <strong style="font-size:15.5px; display:block; margin-bottom:12px;">指定对标博主采集（Ego Lite）</strong>
+          <div class="form-row">
+            <div class="field" style="max-width:160px;">
+              <label>所属平台</label>
+              <select class="select" id="compPlatform">
+                <option value="douyin">抖音</option>
+                <option value="xiaohongshu">小红书</option>
+                <option value="kuaishou">快手</option>
+                <option value="bilibili">B站</option>
+              </select>
+            </div>
+            <div class="field" style="flex:2;">
+              <label>对标博主主页链接 或 博主昵称</label>
+              <input class="input" id="compTarget" placeholder="粘贴博主主页 URL（推荐）或输入精准昵称" />
+            </div>
+            <div style="align-self:flex-end;">
+              <button class="btn btn-primary" id="btnCollectCompetitor">🎯 采集该对标博主</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:15px;">已监控对标博主库</strong>
+            <span class="pill" id="compCountLabel">0 位</span>
+          </div>
+          <div id="competitorList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Feishu Minutes + Jianying MCP -->
+      <section class="view-section" id="view-studio">
+        <div class="grid-2">
+          <!-- Feishu Minutes Deconstruction -->
+          <div class="glass-card">
+            <strong style="font-size:15.5px; display:block; margin-bottom:6px;">1. 飞书妙记自动拆解（妙记接口直连）</strong>
+            <p style="margin:0 0 12px; font-size:12px; color:var(--text-muted);">
+              三种入口任选：直接选我名下的妙记、粘贴妙记链接、或给本地音视频（自动传云空间→妙记转写→读回逐字稿），再一键拆出黄金前3秒 / 痛点 / 干货 / CTA 并改写口播稿。
+            </p>
+            <div class="field" style="margin-bottom:10px;">
+              <label>视频标题 / 选题名称</label>
+              <input class="input" id="fsTitle" placeholder="可选，留空自动从飞书妙记标题读取" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>方式 A：直接选一条我的妙记（接口直读逐字稿，无需登录浏览器）</label>
+              <div style="display:flex; gap:8px;">
+                <select class="input" id="fsMinuteSelect" style="flex:1;">
+                  <option value="">加载中…</option>
+                </select>
+                <button class="btn btn-ghost btn-sm" id="btnRefreshMinutes" type="button">刷新</button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>或：粘贴飞书妙记链接 / token</label>
+              <input class="input" id="fsUrl" placeholder="https://meetings.feishu.cn/minutes/obcxxxxxx" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>方式 B：本机音视频绝对路径（自动上传云空间 → 妙记转写 → 拆解）</label>
+              <input class="input" id="fsMediaPath" placeholder="/Users/.../video.mp4（支持 mp4/mov/mp3/m4a/wav）" />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label>方式 C：直接粘贴飞书妙记原文（立即结构化拆解）</label>
+              <textarea class="textarea" id="fsTranscript" placeholder="如果已经复制好飞书妙记逐字稿，可直接粘贴在这里..."></textarea>
+            </div>
+            <input type="hidden" id="fsSourceUrl" />
+            <button class="btn btn-primary" id="btnFeishuDeconstruct" style="width:100%;">✨ 开始飞书妙记提取 & 爆款拆解</button>
+          </div>
+
+          <!-- Jianying MCP Queue Creator -->
+          <div class="glass-card">
+            <strong style="font-size:15.5px; display:block; margin-bottom:6px;">2. 剪映 MCP 自动剪辑派发</strong>
+            <p style="margin:0 0 12px; font-size:12px; color:var(--text-muted);">
+              严格遵循剪映 MCP（<code>create_and_submit_task</code>）协议生成真实任务单，写入队列供 WorkBuddy / 豆包工作 直接调用本地剪映执行。
+            </p>
+            <div class="form-row" style="margin-bottom:10px;">
+              <div class="field">
+                <label>剪辑任务名称</label>
+                <input class="input" id="jyTitle" placeholder="例如：口播宣传成片-01" />
+              </div>
+              <div class="field" style="max-width:170px;">
+                <label>剪映 MCP 场景</label>
+                <select class="select" id="jyKind">
+                  <option value="editor">多轨剪辑（editor）</option>
+                  <option value="hub">画布创作（hub）</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>待剪本地素材绝对路径（每行 1 个，最多 10 个，可选）</label>
+              <textarea class="textarea" id="jyAttachments" style="min-height:64px;" placeholder="~/Movies/口播素材.mp4"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label>剪映剪辑要求与口播脚本（user_request）</label>
+              <textarea class="textarea" id="jyRequest" placeholder="可从下方已拆解脚本一键填入，或直接填写口播去水词、加字幕、智能包装等剪辑指令..."></textarea>
+            </div>
+            <button class="btn btn-success" id="btnEnqueueJianying" style="width:100%;">🎬 加入剪映 MCP 真实剪辑队列</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong style="font-size:15px;">已拆解爆款脚本库</strong>
+              <span class="pill" id="scriptsCountLabel">0 份</span>
+            </div>
+            <div id="scriptsList"></div>
+          </div>
+
+          <div class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong style="font-size:15px;">剪映 MCP 剪辑任务队列</strong>
+              <span class="pill pill-blue" id="jyQueueCountLabel">0 个任务</span>
+            </div>
+            <div id="jianyingQueueList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Comment Mining & EGO Auto-Reply -->
+      <section class="view-section" id="view-comments">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <strong style="font-size:15.5px;">评论采集（Ego Lite 真实抓取 + AI 意向分级）</strong>
+            <div class="segmented" id="commentModeSeg">
+              <button class="seg-btn active" data-mode="video">指定视频评论（截流）</button>
+              <button class="seg-btn" data-mode="mine">只采集自己账号评论</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" style="max-width:150px;">
+              <label>平台</label>
+              <select class="select" id="cmtPlatform">
+                <option value="douyin">抖音</option>
+                <option value="xiaohongshu">小红书</option>
+                <option value="kuaishou">快手</option>
+                <option value="bilibili">B站</option>
+              </select>
+            </div>
+            <div class="field" style="flex:2;" id="cmtVideoUrlWrap">
+              <label>目标视频链接（支持从同行爆款库一键带入）</label>
+              <input class="input" id="cmtVideoUrl" placeholder="https://www.douyin.com/video/..." />
+            </div>
+            <div class="field" style="max-width:130px;">
+              <label>采集条数</label>
+              <input class="input" id="cmtMaxCount" type="number" min="5" max="60" value="25" />
+            </div>
+            <div style="align-self:flex-end;">
+              <button class="btn btn-primary" id="btnCollectComments">💬 启动 Ego Lite 采集评论</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div class="segmented" id="commentIntentFilter">
+              <button class="seg-btn active" data-filter="all">全部</button>
+              <button class="seg-btn" data-filter="high_intent">🔥 高意向询盘</button>
+              <button class="seg-btn" data-filter="inquiry">💡 咨询求助</button>
+              <button class="seg-btn" data-filter="pending">待回复</button>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-ghost btn-sm" id="btnSelectHighIntent">一键勾选高意向待回复</button>
+              <button class="btn btn-success btn-sm" id="btnSendReplies">🤖 通过 EGO 自动回复已勾选</button>
+            </div>
+          </div>
+          <div id="commentsList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: Automation Pipeline & Settings -->
+      <section class="view-section" id="view-automation">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <strong style="font-size:15.5px;">全自动内容闭环流水线</strong>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">勾选要串联执行的真实节点，点击按钮即由后台按顺序自动调度</div>
+            </div>
+            <button class="btn btn-primary" id="btnRunPipelineNow">⚡ 立即执行所选流水线</button>
+          </div>
+          <div class="pipeline-track" id="pipelineNodes">
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 1</span><input type="checkbox" value="accounts" checked /></div>
+              <strong>四平台账号数据采集</strong>
+              <span style="font-size:12px; color:var(--text-muted);">Ego Lite 抓取抖/红/快/B 真实后台数据并存档</span>
+            </label>
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 2</span><input type="checkbox" value="viral" checked /></div>
+              <strong>关键词同行爆款扫描</strong>
+              <span style="font-size:12px; color:var(--text-muted);">按下方配置的监控关键词自动抓取最新爆款</span>
+            </label>
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 3</span><input type="checkbox" value="comments_mine" checked /></div>
+              <strong>评论线索巡检与分级</strong>
+              <span style="font-size:12px; color:var(--text-muted);">抓取自己账号未读评论并自动识别高意向询盘</span>
+            </label>
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 4</span><input type="checkbox" value="auto_reply" /></div>
+              <strong>EGO 防风控自动回复</strong>
+              <span style="font-size:12px; color:var(--text-muted);">仅对高意向待回复评论执行随机间隔自动回复</span>
+            </label>
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 5</span><input type="checkbox" value="jianying" checked /></div>
+              <strong>自动派发剪映 MCP 剪辑</strong>
+              <span style="font-size:12px; color:var(--text-muted);">将最新拆解脚本推入剪映 MCP 剪辑队列</span>
+            </label>
+            <label class="pipe-node">
+              <div class="pipe-node-top"><span class="pipe-step">STEP 6</span><input type="checkbox" value="review" checked /></div>
+              <strong>生成当日真实复盘</strong>
+              <span style="font-size:12px; color:var(--text-muted);">汇总今日数据增量、线索漏斗与明日动作建议</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <strong style="font-size:15px; display:block; margin-bottom:12px;">每日定时调度 & 防风控回复规则</strong>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label class="check-pill"><input type="checkbox" id="setSchedEnabled" /> 开启后台每日定时自动运行</label>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <div class="field">
+                <label>每日定时采集时间 (HH:MM)</label>
+                <input class="input" id="setCollectTime" placeholder="09:00" />
+              </div>
+              <div class="field">
+                <label>每日自动复盘时间 (HH:MM)</label>
+                <input class="input" id="setReviewTime" placeholder="21:00" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>定时爆款监控关键词（逗号分隔）</label>
+              <input class="input" id="setKeywords" placeholder="AI获客, 短视频引流, 同城获客" />
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <div class="field">
+                <label>自动回复最小延迟(秒)</label>
+                <input class="input" id="setMinDelay" type="number" min="5" />
+              </div>
+              <div class="field">
+                <label>最大延迟(秒)</label>
+                <input class="input" id="setMaxDelay" type="number" min="10" />
+              </div>
+              <div class="field">
+                <label>每小时上限(条)</label>
+                <input class="input" id="setHourlyLimit" type="number" min="1" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>默认转化引导钩子（用于评论回复 & 脚本 CTA）</label>
+              <input class="input" id="setHookTemplate" />
+            </div>
+            <div class="field">
+              <label>防风控敏感词拦截（逗号分隔）</label>
+              <input class="input" id="setBannedWords" />
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <strong style="font-size:15px; display:block; margin-bottom:12px;">飞书妙记 & 可选大模型 API 增强</strong>
+            <div class="field" style="margin-bottom:10px;">
+              <label>飞书妙记主页链接（企业飞书可替换为专属域名）</label>
+              <input class="input" id="setFeishuUrl" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>账号人设定位（用于脚本改写与评论回复语气）</label>
+              <input class="input" id="setPersona" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label>OpenAI 兼容 API Base URL（可选，支持豆包 Ark / DeepSeek / OpenAI）</label>
+              <input class="input" id="setLlmUrl" placeholder="留空则使用内置本地规则引擎" />
+            </div>
+            <div class="form-row" style="margin-bottom:12px;">
+              <div class="field">
+                <label>API Key（可选）</label>
+                <input class="input" id="setLlmKey" type="password" placeholder="留空保持当前配置" />
+              </div>
+              <div class="field">
+                <label>模型名称（可选）</label>
+                <input class="input" id="setLlmModel" placeholder="例如：doubao-1-5-pro-32k / deepseek-chat" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btnSaveSettings" style="width:100%;">💾 保存所有真实配置</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Live Execution Log Drawer -->
+    <aside class="log-drawer glass" id="logDrawer">
+      <div class="log-head">
+        <h3>⚡ 后台 Agent 实时执行流</h3>
+        <span class="pill pill-ok" id="sseBadge">已连接</span>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="log-item info"><span class="log-time">--:--:--</span>工作台已就绪，点击任意按钮将实时展示 Ego Lite / 剪映 MCP 执行状态。</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/vendor/echarts.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
