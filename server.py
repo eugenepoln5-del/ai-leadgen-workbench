@@ -48,7 +48,7 @@ def check_deps() -> dict[str, Any]:
     }
 
 WEB_DIR = BASE_DIR / "web"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 # Live SSE event broker
 _SSE_LOCK = threading.Lock()

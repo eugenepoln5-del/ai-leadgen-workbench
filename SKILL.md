@@ -3,7 +3,7 @@ name: ai-leadgen-workbench
 description: AI 自媒体宣传部。采集抖音/小红书/快手/B站四个平台的账号真实数据并做每日复盘、按关键词抓同行爆款、监控对标博主、把飞书妙记（或本地音视频/逐字稿）拆解成可复用的口播脚本、采集评论区线索并按防风控策略回复，最后把待剪任务排进剪映 MCP 队列。用户说“看看宣传部数据”“采集四平台账号”“采一批同行爆款”“拆解这条妙记”“生成今天复盘”“跑一遍内容流水线”时使用。
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   category: content-ops
   requires:
     - ego-browser
